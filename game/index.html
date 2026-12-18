@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Court — a lantern-lit card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> EMBER COURT</div>
+    <div id="turn-banner">A duel of lanterns and blades</div>
+    <div class="top-actions">
+      <button id="help-btn" type="button">? How to play</button>
+      <button id="sound-btn" type="button">♪ Sound on</button>
+      <button id="new-btn" type="button">↻ New duel</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="opponent-zone" class="zone">
+      <div class="hero-row">
+        <div class="hero enemy-hero">
+          <div class="portrait portrait-warden" aria-hidden="true"><span>♜</span></div>
+          <div class="hero-text">
+            <div class="hero-name">The Ash Warden</div>
+            <div class="hero-sub">Keeper of the cold gate</div>
+          </div>
+          <div class="life-orb enemy-life" id="enemy-life">30</div>
+        </div>
+        <div id="enemy-hand" class="hand hand-enemy" aria-label="Opponent hand"></div>
+        <div class="deck-pile" id="enemy-deck"><span class="deck-count">18</span><small>deck</small></div>
+      </div>
+      <div id="enemy-board" class="board board-enemy" aria-label="Opponent board"></div>
+    </section>
+
+    <section id="midline">
+      <div id="score-strip">
+        <span>Score <strong id="score">0</strong></span>
+        <span class="dot">•</span>
+        <span>Round <strong id="round">1</strong></span>
+        <span class="dot">•</span>
+        <span id="phase-label">Your move</span>
+      </div>
+      <div id="message" role="status">Play a card, then strike.</div>
+      <button id="end-turn" type="button">End turn ⏎</button>
+    </section>
+
+    <section id="player-zone" class="zone">
+      <div id="player-board" class="board board-player" aria-label="Your board"></div>
+      <div class="hero-row">
+        <div class="hero player-hero">
+          <div class="portrait portrait-you" aria-hidden="true"><span>♞</span></div>
+          <div class="hero-text">
+            <div class="hero-name">You, the Lantern Knight</div>
+            <div class="hero-sub" id="energy-label">Energy 3 / 3</div>
+            <div id="energy-pips" aria-hidden="true"></div>
+          </div>
+          <div class="life-orb player-life" id="player-life">30</div>
+        </div>
+        <div id="player-hand" class="hand hand-player" aria-label="Your hand"></div>
+        <div class="deck-pile" id="player-deck"><span class="deck-count">18</span><small>deck</small></div>
+      </div>
+    </section>
+
+    <aside id="log-panel">
+      <h2>Duel log</h2>
+      <ol id="log"></ol>
+      <div id="hint">Keys: <b>1–7</b> pick a card · <b>Enter</b> play / strike · <b>← →</b> choose target · <b>E</b> end turn · <b>H</b> help</div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="overlay show">
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+</div>
+<script src="src/random.js"></script>
+<script src="src/cards.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/state.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
